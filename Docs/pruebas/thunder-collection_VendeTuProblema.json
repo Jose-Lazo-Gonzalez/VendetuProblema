@@ -1,0 +1,320 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "VendeTuProblema",
+    "collectionId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+    "dateExported": "2026-12-03T12:39:42.369Z",
+    "version": "1.4",
+    "folders": [
+        {
+            "_id": "4b3bd7bf-472b-4fa9-954d-fd13ec901085",
+            "name": "Sistema",
+            "containerId": "",
+            "created": "2026-12-03T11:41:58.451Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "Problemas",
+            "containerId": "",
+            "created": "2026-12-03T11:42:05.674Z",
+            "sortNum": 20000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "926cb990-97fe-4c0e-8171-7f80af2d4537",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "4b3bd7bf-472b-4fa9-954d-fd13ec901085",
+            "name": "Estado del servidor",
+            "url": "http://localhost:3000/api/estado",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-03T12:03:18.868Z",
+            "modified": "2026-12-03T12:03:18.868Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"titulo\": \"Fuga de agua en el baño\",",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "f8c0c42b-da8d-4ae9-8360-fc56327e51bb",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "1 listar",
+            "url": "http://localhost:3000/api/problemas",
+            "method": "GET",
+            "sortNum": 10000,
+            "created": "2026-12-03T12:26:23.107Z",
+            "modified": "2026-12-03T12:26:23.107Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "92e97cdf-d961-43da-992b-38ac215bc540",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "2 listar con filtro",
+            "url": "http://localhost:3000/api/problemas?categoria=1&limit=5",
+            "method": "GET",
+            "sortNum": 15000,
+            "created": "2026-12-03T12:28:15.960Z",
+            "modified": "2026-12-03T12:28:15.960Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "categoria",
+                    "value": "1",
+                    "isPath": false
+                },
+                {
+                    "name": "limit",
+                    "value": "5",
+                    "isPath": false
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"titulo\": \"Fuga de agua en el baño\",",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "7caad011-a4e3-4cd3-b41a-530b9cab23d5",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "listar page invalido",
+            "url": "http://localhost:3000/api/problemas?page=abc",
+            "method": "GET",
+            "sortNum": 17500,
+            "created": "2026-12-03T12:28:19.192Z",
+            "modified": "2026-12-03T12:28:19.192Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "abc",
+                    "isPath": false
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"titulo\": \"Fuga de agua en el baño\",",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "9be42785-7b66-4bde-b5e9-725a76e48996",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "problema por ide",
+            "url": "http://localhost:3000/api/problemas/1",
+            "method": "GET",
+            "sortNum": 20625,
+            "created": "2026-12-03T12:28:20.696Z",
+            "modified": "2026-12-03T12:28:20.696Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"titulo\": \"Fuga de agua en el baño\",",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ]
+        },
+        {
+            "_id": "8f61f590-e776-4082-a7e5-0328316905e2",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "problemas por id (999)",
+            "url": "http://localhost:3000/api/problemas/999",
+            "method": "GET",
+            "sortNum": 23750,
+            "created": "2026-12-03T12:28:22.400Z",
+            "modified": "2026-12-03T12:28:22.400Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"titulo\": \"Fuga de agua en el baño\",",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ]
+        },
+        {
+            "_id": "cf12ece7-2f79-40a1-9085-31d279d433a4",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "problema con id no numerico",
+            "url": "http://localhost:3000/api/problemas/abc",
+            "method": "GET",
+            "sortNum": 35000,
+            "created": "2026-12-03T12:29:17.352Z",
+            "modified": "2026-12-03T12:29:17.352Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"titulo\": \"Fuga de agua en el baño\",",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        },
+        {
+            "_id": "0d2cc5cc-fa46-47c8-8bed-1f0c7e7ca93a",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "crear problema",
+            "url": "http://localhost:3000/api/problemas",
+            "method": "POST",
+            "sortNum": 45000,
+            "created": "2026-12-03T12:35:39.576Z",
+            "modified": "2026-12-03T12:35:39.576Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"id_cliente\": 1,\r",
+                    "  \"id_categoria\": 1,\r",
+                    "  \"titulo\": \"Fuga de agua en el baño\",\r",
+                    "  \"descripcion\": \"Gotea el grifo del lavabo.\"\r",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                }
+            ]
+        },
+        {
+            "_id": "b9f3dae1-6caf-435b-93bb-3e601047acca",
+            "colId": "776ea89e-f7b2-4be9-8a19-6169227db027",
+            "containerId": "8cace124-a727-4f65-957a-40880326c3ea",
+            "name": "Crear sin titulo",
+            "url": "http://localhost:3000/api/problemas",
+            "method": "POST",
+            "sortNum": 55000,
+            "created": "2026-12-03T12:37:20.864Z",
+            "modified": "2026-12-03T12:37:20.864Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{",
+                    "  \"id_cliente\": 1,",
+                    "  \"id_categoria\": 1,",
+                    "  \"descripcion\": \"Sin título\"",
+                    "}"
+                ],
+                "form": []
+            },
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ]
+        }
+    ],
+    "ref": "mDQuQKLL02ffQ0FGZsn1aiRa8zfYEBgeN97R1j-i7PBNtMuKuvijQV8QDCkOHBCJfyOJ8_NXcOgyQXmvEgyWbA"
+}

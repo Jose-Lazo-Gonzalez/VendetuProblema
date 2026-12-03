@@ -1,0 +1,14 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "desarrollo",
+    "environmentId": "ce7567f0-3280-496b-b62d-eb3841cb6ca7",
+    "dateExported": "2026-12-03T12:42:08.120Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "baseUrl",
+            "value": "http://localhost:3000"
+        }
+    ],
+    "ref": "FOzO4F40Mg3iXrg_LHIXIBVm-QMSo6vydO62VGm59OnniLRB2IpyAWazl_jX97Gk"
+}
